@@ -1,0 +1,31 @@
+:root { --bg: #0f1117; --panel: #1a1d27; --accent: #6ee7b7; --text: #e5e7eb; --muted: #9ca3af; --grid: #2d3340; --on: #34d399; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 12px; }
+#tap-overlay { position: fixed; inset: 0; background: #000c; display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 1.4rem; z-index: 100; cursor: pointer; }
+#tap-overlay.hidden { display: none; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+#status { font-size: 0.85rem; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--panel); padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+.controls label { display: flex; gap: 4px; align-items: center; font-size: 0.9rem; }
+input, select, button { background: #252a36; color: var(--text); border: 1px solid #3d4454; border-radius: 4px; padding: 4px 8px; }
+button { cursor: pointer; }
+button.secondary { background: #1e2430; }
+#recipes { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+#recipes button { font-size: 0.8rem; }
+#playhead-wrap { height: 6px; background: #252a36; border-radius: 3px; margin: 8px 0; position: relative; }
+#playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); left: 0; }
+#grids { display: flex; flex-direction: column; gap: 6px; }
+.chair { background: var(--panel); padding: 6px; border-radius: 6px; }
+.chair-header { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 4px; }
+.grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+.step { height: 18px; background: var(--grid); border-radius: 2px; cursor: pointer; }
+.step.on { background: var(--on); }
+.step.beat { outline: 1px solid #4b5563; }
+#on-screen-keys { margin-top: 12px; }
+.keys-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+#keys { display: flex; gap: 2px; }
+.key { width: 28px; height: 80px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 0 0 4px 4px; cursor: pointer; }
+.key.black { background: #1e293b; width: 18px; height: 50px; margin: 0 -9px; z-index: 1; border-color: #0f172a; }
+#punch { font-size: 0.75rem; color: var(--muted); margin-top: 12px; }
+@media (max-width: 700px) { .controls { font-size: 0.8rem; } .grid { grid-template-columns: repeat(8, 1fr); } }
